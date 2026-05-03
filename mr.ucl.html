@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MR. UCL - Cristiano Ronaldo</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="mr.ucl.css">
+</head>
+<body>
+  <nav class="site-nav" id="siteNav">
+    <a href="index.html" class="nav-brand">CR7</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Film</a></li>
+      <li><a href="index.html#legacy">Legacy</a></li>
+      <li><a href="mr.ucl.html" class="nav-active">MR.UCL</a></li>
+      <li><a href="index.html#closing">Final Whistle</a></li>
+    </ul>
+  </nav>
+
+  <main class="ucl-page">
+
+    <!-- Scroll-driven video hero -->
+    <section class="video-scroll" id="videoScroll">
+      <div class="sticky-stage">
+        <video
+          id="heroVideo"
+          class="hero-video"
+          src="mr ucl.mp4"
+          poster="mr.ucl.webp"
+          preload="auto"
+          playsinline
+        ></video>
+
+        <div class="video-overlay"></div>
+
+        <div class="hero-copy">
+          
+          <h1 class="ucl-title">MR.<br>UCL</h1>
+          <p class="ucl-subtitle">
+            No player owns the Champions League stage like Cristiano Ronaldo.
+            Five titles. All-time top scorer. The man for the biggest nights.
+          </p>
+        </div>
+
+        <aside class="chapter-panel">
+          <p class="panel-label">THE MOMENT</p>
+          <h2 id="chapterTitle">The Setup</h2>
+          <p id="chapterText">
+            Eyes on the prize. The Champions League anthem hits and Ronaldo transforms.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="ucl-stats-section">
+      <div class="ucl-stats-grid">
+        <div class="ucl-stat-card">
+          <span class="stat-number">140</span>
+          <span class="stat-label">Goals</span>
+        </div>
+        <div class="ucl-stat-card">
+          <span class="stat-number">183</span>
+          <span class="stat-label">Appearances</span>
+        </div>
+        <div class="ucl-stat-card">
+          <span class="stat-number">5</span>
+          <span class="stat-label">Titles</span>
+        </div>
+        <div class="ucl-stat-card">
+          <span class="stat-number">7</span>
+          <span class="stat-label">Finals</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Moments -->
+    <section class="ucl-moments-section">
+      <div class="ucl-moments-heading">
+        <p class="eyebrow ucl-eyebrow">Iconic Nights</p>
+        <h2>When the stakes are highest, Ronaldo delivers.</h2>
+      </div>
+
+      <div class="ucl-moments-grid">
+        <article class="ucl-moment-card">
+          <div class="moment-year">2008</div>
+          <h3>Moscow Final</h3>
+          <p>
+            Headed goal in the final, penalty shootout heartbreak turned to glory.
+            His first Champions League title with Manchester United.
+          </p>
+        </article>
+
+        <article class="ucl-moment-card">
+          <div class="moment-year">2014</div>
+          <h3>La Decima</h3>
+          <p>
+            Real Madrid's decade-long wait ended in Lisbon. Ronaldo scored in
+            extra time and celebrated with the iconic shirt-off roar.
+          </p>
+        </article>
+
+        <article class="ucl-moment-card">
+          <div class="moment-year">2017</div>
+          <h3>Cardiff Double</h3>
+          <p>
+            Two goals in the final. Back-to-back titles.
+            The first player to score in three UCL finals. Undeniable.
+          </p>
+        </article>
+
+        <article class="ucl-moment-card ucl-accent-card">
+          <div class="moment-year">2018</div>
+          <h3>The Bicycle Kick</h3>
+          <p>
+            Overhead kick against Juventus. Standing ovation from the opposing
+            fans. One of the greatest goals in Champions League history.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Quote -->
+    <section class="ucl-quote-section">
+      <blockquote class="ucl-quote">
+        "I've always wanted to be the best. I know I can't be the best in
+        everything, but I try. If I don't reach the top, at least I'll be close."
+      </blockquote>
+      <p class="ucl-quote-author">- Cristiano Ronaldo</p>
+    </section>
+
+    <!-- Back link -->
+    <section class="ucl-back-section">
+      <a href="index.html" class="ucl-back-link">&larr; Back to the Film</a>
+    </section>
+
+  </main>
+
+  <script>
+    const video = document.getElementById("heroVideo");
+    const scrollSection = document.getElementById("videoScroll");
+    const siteNav = document.getElementById("siteNav");
+    const chapterTitle = document.getElementById("chapterTitle");
+    const chapterText = document.getElementById("chapterText");
+
+    const chapters = [
+      {
+        threshold: 0,
+        title: "The Setup",
+        text: "Eyes on the prize. The Champions League anthem hits and Ronaldo transforms."
+      },
+      {
+        threshold: 0.3,
+        title: "The Hunt",
+        text: "Positioning, movement, the run that nobody else would dare to make."
+      },
+      {
+        threshold: 0.6,
+        title: "The Finish",
+        text: "Clinical. Cold. The net ripples and the stadium erupts."
+      },
+      {
+        threshold: 0.85,
+        title: "SIUUUUUUUU",
+        text: "The jump. The turn. The roar. Champions League royalty."
+      }
+    ];
+
+    let duration = 1;
+    let targetTime = 0;
+    let easedTime = 0;
+    let progress = 0;
+    let animationFrame = null;
+
+    video.pause();
+
+    function setSectionHeight() {
+      const pixelsPerSecond = window.innerWidth < 760 ? 320 : 430;
+      const baseOffset = window.innerHeight * 2.2;
+      scrollSection.style.height = `${Math.max(duration * pixelsPerSecond + baseOffset, window.innerHeight * 4)}px`;
+    }
+
+    function clamp(value, min, max) {
+      return Math.min(Math.max(value, min), max);
+    }
+
+    function getCurrentChapter(currentProgress) {
+      return chapters.reduce((active, chapter) => {
+        return currentProgress >= chapter.threshold ? chapter : active;
+      }, chapters[0]);
+    }
+
+    function renderVideo() {
+      easedTime += (targetTime - easedTime) * 0.18;
+
+      if (Math.abs(targetTime - easedTime) < 0.01) {
+        easedTime = targetTime;
+      }
+
+      if (video.readyState >= 2) {
+        video.currentTime = clamp(easedTime, 0, duration);
+      }
+
+      if (Math.abs(targetTime - easedTime) > 0.01) {
+        animationFrame = window.requestAnimationFrame(renderVideo);
+      } else {
+        animationFrame = null;
+      }
+    }
+
+    function syncFromScroll() {
+      const maxScroll = scrollSection.offsetHeight - window.innerHeight;
+      const scrollTop = clamp(window.scrollY - scrollSection.offsetTop, 0, maxScroll);
+
+      progress = maxScroll > 0 ? scrollTop / maxScroll : 0;
+      targetTime = progress * duration;
+
+      const videoEnd = scrollSection.offsetTop + scrollSection.offsetHeight;
+      siteNav.classList.toggle("scrolled", window.scrollY >= videoEnd - window.innerHeight);
+
+      const activeChapter = getCurrentChapter(progress);
+      chapterTitle.textContent = activeChapter.title;
+      chapterText.textContent = activeChapter.text;
+
+      if (!animationFrame) {
+        animationFrame = window.requestAnimationFrame(renderVideo);
+      }
+    }
+
+    video.addEventListener("loadedmetadata", () => {
+      duration = Math.max(video.duration || 1, 1);
+      setSectionHeight();
+      syncFromScroll();
+    });
+
+    window.addEventListener("resize", () => {
+      setSectionHeight();
+      syncFromScroll();
+    });
+
+    window.addEventListener("scroll", syncFromScroll, { passive: true });
+    window.addEventListener("load", () => {
+      setSectionHeight();
+      syncFromScroll();
+    });
+
+    const statCards = document.querySelectorAll(".stat-number");
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const end = parseInt(el.textContent, 10);
+          let current = 0;
+          const step = Math.max(1, Math.floor(end / 60));
+          const timer = setInterval(() => {
+            current += step;
+            if (current >= end) {
+              current = end;
+              clearInterval(timer);
+            }
+            el.textContent = current;
+          }, 18);
+          observer.unobserve(el);
+        }
+      });
+    }, { threshold: 0.5 });
+    statCards.forEach(el => observer.observe(el));
+
+    const momentCards = document.querySelectorAll(".ucl-moment-card");
+    const cardObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          cardObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    momentCards.forEach(card => cardObserver.observe(card));
+  </script>
+</body>
+</html>
